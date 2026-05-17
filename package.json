@@ -1,13 +1,14 @@
 {
-  "name": "master_data",
+  "name": "goozqc",
   "version": "1.0.0",
-  "description": "",
+  "description": "Cvent QA Self-Healing Framework",
   "main": "index.js",
   "scripts": {
     "build": "npm install --prefix app/client --cache /tmp/npm-cache-2 && npm run build --prefix app/client",
     "start": "node --import ./node_modules/tsx/dist/esm/index.mjs app/server/index.ts",
     "dev:server": "node --import ./node_modules/tsx/dist/esm/index.mjs app/server/index.ts",
-    "dev:client": "npm run dev --prefix app/client"
+    "dev:client": "npm run dev --prefix app/client",
+    "test:smoke": "playwright test tests/api-smoke.spec.ts"
   },
   "keywords": [],
   "author": "",

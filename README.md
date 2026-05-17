@@ -31,6 +31,7 @@ app/client/          Vite + React + Tailwind UI
 |---|---|
 | `npx playwright test` | Run Tier 1 specs |
 | `npx playwright test --debug` | Debug Tier 1 |
+| `npm run test:smoke` | API ↔ schema smoke (requires `dev:server` running) |
 | `npm run dev:server` | Start API on :3001 |
 | `npm run dev:client` | Start Vite dev server |
 | `npm run build` | Build React client for production |

@@ -10,6 +10,7 @@ Fast, deterministic Playwright assertions that run on every trigger (~15 sec). I
 | `registration-audit.spec.ts` | Cross-page string + footer consistency, BAC regex |
 | `registration-date-visibility.spec.ts` | ±3 day calendar selectability for Hotel / Air |
 | `example.spec.ts` | Playwright scaffold reference |
+| `api-smoke.spec.ts` | API ↔ schema ↔ fixture loop: validates that every GET endpoint returns the contract shape declared in [`../schemas/`](../schemas/). Skips cleanly if the API isn't reachable. |
 
 ## Conventions
 
@@ -26,4 +27,5 @@ Fast, deterministic Playwright assertions that run on every trigger (~15 sec). I
 npx playwright test                    # full Tier 1 sweep
 npx playwright test --debug            # interactive
 npx playwright test aes-registration   # one spec
+npm run test:smoke                     # API ↔ schema smoke (needs `npm run dev:server` running)
 ```

@@ -1,17 +1,12 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2022",
     "module": "node16",
     "moduleResolution": "node16",
     "lib": ["ES2022", "DOM"],
     "types": ["node"],
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "isolatedModules": true
+    "noEmit": true
   },
   "include": ["schemas/**/*.ts", "lib/**/*.ts", "correction-history/**/*.ts"],
   "exclude": ["node_modules", "tests/**/*", "schemas/json/**/*"]
