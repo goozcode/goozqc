@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventId": "f02f2e53-e79b-4ec5-bb5e-96788c636ef1",
+  "eventName": "AES Annual Conference — June 2026",
+  "slug": "aes-june-2026",
+  "dates": {
+    "start": "2026-06-22",
+    "end": "2026-06-24",
+    "timeZone": "America/Chicago"
+  },
+  "location": {
+    "venue": "Hyatt Regency Chicago",
+    "address": "151 E Wacker Dr",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "USA",
+    "mapUrl": "https://maps.example.com/hyatt-regency-chicago"
+  },
+  "urls": {
+    "welcome": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/websitePage:welcome",
+    "register": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/regProcessStep1",
+    "decline": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/decline",
+    "vanity": "https://cvent.me/0oD8b1"
+  },
+  "invitationToken": "mu8EXEjU_0eFFIFsYyVRoA",
+  "clientAffiliation": "AES",
+  "bac": {
+    "applicable": true,
+    "pattern": "^BAC\\d{8}[A-Z]$",
+    "expectedValue": "BAC12345678A"
+  },
+  "contact": {
+    "mailboxName": "AES Events Team",
+    "mailtoLink": "mailto:aesevents@example.com",
+    "hoursOfOperation": "Mon–Fri, 8:00 AM – 6:00 PM",
+    "timeZone": "America/Chicago"
+  },
+  "travelPolicy": {
+    "hotel": {
+      "applicable": true,
+      "extensionDaysBefore": 3,
+      "extensionDaysAfter": 3
+    },
+    "air": {
+      "applicable": true,
+      "extensionDaysBefore": 3,
+      "extensionDaysAfter": 3
+    },
+    "ground": {
+      "applicable": true
+    }
+  },
+  "registrationTypes": [
+    {
+      "name": "Attendee",
+      "description": "Standard attendee registration with full agenda access.",
+      "fees": [
+        { "label": "Conference fee", "amount": 1495.00, "currency": "USD" }
+      ]
+    },
+    {
+      "name": "Speaker",
+      "description": "Complimentary registration for confirmed speakers.",
+      "fees": []
+    }
+  ],
+  "requiredVerbiage": [
+    "Hotel",
+    "Air Travel",
+    "Ground Transportation",
+    "Decline Air"
+  ],
+  "keyVerbiage": {
+    "welcome": [
+      "Join us in Chicago, June 22–24, 2026"
+    ],
+    "faq": [
+      "Registrations are due May 29, 2026"
+    ],
+    "confirmation": [
+      "Your registration is confirmed"
+    ]
+  },
+  "financials": {
+    "baseFee": 1495.00,
+    "currency": "USD",
+    "optionalAddOns": [
+      { "label": "Welcome reception guest", "amount": 95.00 },
+      { "label": "Closing dinner guest", "amount": 175.00 }
+    ]
+  },
+  "notes": "Hotel calendar bug observed in 2025 — verify ±3 day boundaries explicitly each run.",
+  "createdAt": "2026-04-15T10:00:00-05:00",
+  "updatedAt": "2026-05-01T14:30:00-05:00"
+}

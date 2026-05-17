@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+  "timestamp": "2026-05-16T10:15:00-05:00",
+  "eventId": "f02f2e53-e79b-4ec5-bb5e-96788c636ef1",
+  "triggerRunId": "7a3c1d8e-4f6b-4a2c-9e8d-1b3c5d7e9f01",
+  "durationMs": 412300,
+  "claudeModel": "claude-opus-4-7",
+  "findings": [
+    {
+      "id": "welcome-tbd-placeholder",
+      "severity": "warning",
+      "category": "ambiguity",
+      "page": "welcome",
+      "description": "Welcome page hero references \"keynote: TBD\" with no follow-up timing for when the speaker will be announced.",
+      "suggestedFix": "Replace TBD with \"To be announced by June 1\" or remove the line until the speaker is confirmed.",
+      "confidence": 0.86,
+      "priorArtCitations": [
+        {
+          "correctionId": "e5d4c3b2-a1f0-4e9d-8c7b-6a5f4e3d2c1b",
+          "similarityScore": 0.84,
+          "summary": "Past correction: TBD placeholder on welcome page replaced with date-bound commitment."
+        }
+      ]
+    },
+    {
+      "id": "confirmation-capitalization-drift",
+      "severity": "info",
+      "category": "branding",
+      "page": "confirmation",
+      "description": "Confirmation page uses lowercase \"registration\" in body copy where header uses \"Registration\".",
+      "suggestedFix": "Title-case \"Registration\" throughout the confirmation page for consistency with header style.",
+      "confidence": 0.71,
+      "priorArtCitations": []
+    }
+  ],
+  "patternsFlagged": [
+    {
+      "pattern": "Vague placeholder copy (TBD / coming soon) on launch-facing pages",
+      "matchingFindingIds": ["welcome-tbd-placeholder"],
+      "matchingCorrectionIds": [
+        "e5d4c3b2-a1f0-4e9d-8c7b-6a5f4e3d2c1b",
+        "3a4b5c6d-7e8f-49a0-b1c2-d3e4f5a6b7c8"
+      ],
+      "strength": 0.78
+    }
+  ]
+}

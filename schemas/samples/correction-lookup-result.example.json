@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "query": "TBD placeholder on welcome page hero",
+  "filters": {
+    "category": "verbiage",
+    "severity": "warning"
+  },
+  "queriedAt": "2026-05-16T10:00:00-05:00",
+  "matches": [
+    {
+      "correctionId": "e5d4c3b2-a1f0-4e9d-8c7b-6a5f4e3d2c1b",
+      "similarityScore": 0.84,
+      "summary": "TBD keynote placeholder replaced with date-bound commitment.",
+      "rationale": "Vague TBD placeholders on launch-facing pages erode credibility. Replace with a date-bound commitment or remove the reference until details are confirmed.",
+      "frequency": 5,
+      "record": {
+        "schemaVersion": "1.0.0",
+        "correctionId": "e5d4c3b2-a1f0-4e9d-8c7b-6a5f4e3d2c1b",
+        "source": {
+          "file": "[CLIENT]_corrections_Q4_2025.xlsx",
+          "sheet": "Welcome Page Reviews",
+          "row": 42,
+          "ingestionRunId": "f0e1d2c3-b4a5-4968-8978-1a2b3c4d5e6f"
+        },
+        "eventMetadata": {
+          "eventDate": "2025-09-18",
+          "clientAffiliation": "AES",
+          "pageType": "welcome"
+        },
+        "page": "welcome",
+        "section": "Hero header",
+        "category": "verbiage",
+        "severity": "warning",
+        "originalText": "[NAME_1] will be joining us as our keynote — TBD timing.",
+        "correctedText": "[NAME_1] will be joining us as our keynote on day two of the event.",
+        "rationale": "Vague TBD placeholders on launch-facing pages erode credibility. Replace with a date-bound commitment or remove the reference until details are confirmed.",
+        "tags": ["welcome-copy", "tbd-placeholder", "client-voice"],
+        "piiScrubbed": true
+      }
+    },
+    {
+      "correctionId": "3a4b5c6d-7e8f-49a0-b1c2-d3e4f5a6b7c8",
+      "similarityScore": 0.73,
+      "summary": "\"Agenda coming soon\" copy on schedule page replaced with concrete release date.",
+      "rationale": "Open-ended timing language reduces trust. Always bind placeholders to a date or remove until known.",
+      "frequency": 3,
+      "record": {
+        "schemaVersion": "1.0.0",
+        "correctionId": "3a4b5c6d-7e8f-49a0-b1c2-d3e4f5a6b7c8",
+        "source": {
+          "file": "[CLIENT]_corrections_Q1_2025.xlsx",
+          "sheet": "Schedule",
+          "row": 17,
+          "ingestionRunId": "f0e1d2c3-b4a5-4968-8978-1a2b3c4d5e6f"
+        },
+        "eventMetadata": {
+          "eventDate": "2025-03-04",
+          "clientAffiliation": "MIC",
+          "pageType": "schedule"
+        },
+        "page": "schedule",
+        "section": "Agenda block",
+        "category": "verbiage",
+        "severity": "warning",
+        "originalText": "Full agenda coming soon.",
+        "correctedText": "Full agenda will be published by February 18, 2025.",
+        "rationale": "Open-ended timing language reduces trust. Always bind placeholders to a date or remove until known.",
+        "tags": ["schedule-copy", "vague-timing"],
+        "piiScrubbed": true
+      }
+    }
+  ],
+  "patternDetected": true,
+  "patternStrength": 0.78,
+  "patternSummary": "Vague placeholder copy (TBD / coming soon) on launch-facing pages — recurring 8 times across AES, MIC, and TAS event corpora."
+}

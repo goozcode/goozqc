@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "7a3c1d8e-4f6b-4a2c-9e8d-1b3c5d7e9f01",
+  "timestamp": "2026-05-16T09:30:00-05:00",
+  "eventId": "f02f2e53-e79b-4ec5-bb5e-96788c636ef1",
+  "specPath": "tests/aes-registration.spec.ts",
+  "specVersion": "1.2.0",
+  "durationMs": 14820,
+  "resultClass": "assertion_fail",
+  "assertionFailures": [
+    {
+      "id": "id-confirmation-deadline-blank",
+      "category": "dates",
+      "page": "id-confirmation",
+      "expected": "Registrations are due May 29, 2026",
+      "actual": "Registrations are due .",
+      "screenshotPath": "audit_reports/screenshots/2026-05-16/id-confirmation-deadline-blank.png",
+      "details": "Registration deadline date did not render on the ID Confirmation page; sentence terminates with a bare period."
+    }
+  ],
+  "telemetry": {
+    "cliCalls": 0,
+    "retries": 0,
+    "pagesAudited": 7,
+    "syntheticProfileId": 1
+  },
+  "environment": {
+    "testUrl": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/regProcessStep1",
+    "watermark": "+AIAUDIT",
+    "nodeVersion": "v22.4.0",
+    "playwrightVersion": "1.59.1"
+  }
+}

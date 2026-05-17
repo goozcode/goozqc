@@ -1,0 +1,89 @@
+{
+  "$ref": "#/definitions/PatchHistory",
+  "definitions": {
+    "PatchHistory": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "patchId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "specPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionBefore": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "versionAfter": {
+          "$ref": "#/definitions/PatchHistory/properties/versionBefore"
+        },
+        "triggerRunId": {
+          "$ref": "#/definitions/PatchHistory/properties/patchId"
+        },
+        "triggerFailure": {
+          "type": "object",
+          "properties": {
+            "errorClass": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            },
+            "failingSelector": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorClass",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        "diffSummary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fullDiffPath": {
+          "type": "string"
+        },
+        "aiReasoning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claudeModel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewerNotes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "patchId",
+        "timestamp",
+        "specPath",
+        "versionBefore",
+        "versionAfter",
+        "triggerRunId",
+        "triggerFailure",
+        "diffSummary",
+        "aiReasoning",
+        "claudeModel"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

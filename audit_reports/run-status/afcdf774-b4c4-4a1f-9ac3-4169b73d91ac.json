@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "afcdf774-b4c4-4a1f-9ac3-4169b73d91ac",
+  "timestamp": "2026-05-17T00:34:15.142Z",
+  "eventId": "f02f2e53-e79b-4ec5-bb5e-96788c636ef1",
+  "specPath": "tests/aes-registration.spec.ts",
+  "specVersion": "0.0.0",
+  "durationMs": 2681,
+  "resultClass": "pass",
+  "assertionFailures": [],
+  "telemetry": {
+    "cliCalls": 0,
+    "retries": 0,
+    "pagesAudited": 0,
+    "syntheticProfileId": 1
+  },
+  "environment": {
+    "testUrl": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/summary?i=mu8EXEjU_0eFFIFsYyVRoA&locale=en-US",
+    "watermark": "+AIAUDIT",
+    "nodeVersion": "v24.14.1",
+    "playwrightVersion": "1.59.1"
+  }
+}

@@ -1,0 +1,221 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://kit.fontawesome.com/251082c93f.js" crossorigin="anonymous"></script>
+
+<section id="reviewWidget" class="tektonic-scroller-section">
+  <div class="container mb-2">
+    <div id="scrollHint" class="text-muted small opacity-50 text-end">
+      <i class="fas fa-arrows-left-right me-1"></i> Drag to explore
+    </div>
+  </div>
+
+  <div class="scroller-container" id="scrollContainer">
+    <div class="scroller-track" id="scrollerTrack">
+
+      <div class="review-card">
+        <p class="review-text">"{[E-CUSTOM TAG:C-REVIEW-TEXT-1]}"</p>
+        <div class="reviewer-info">
+          <span class="name">{[E-CUSTOM TAG:C-REVIEWER-NAME-1]}</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">"{[E-CUSTOM TAG:C-REVIEW-TEXT-2]}"</p>
+        <div class="reviewer-info">
+          <span class="name">{[E-CUSTOM TAG:C-REVIEWER-NAME-2]}</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">"{[E-CUSTOM TAG:C-REVIEW-TEXT-3]}"</p>
+        <div class="reviewer-info">
+          <span class="name">{[E-CUSTOM TAG:C-REVIEWER-NAME-3]}</span>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">"{[E-CUSTOM TAG:C-REVIEW-TEXT-4]}"</p>
+        <div class="reviewer-info">
+          <span class="name">{[E-CUSTOM TAG:C-REVIEWER-NAME-4]}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style type="text/css">
+/* --- COLOR & STYLE CONFIG --- */
+:root {
+  --tek-bg: #000000;
+  --tek-card: #161616;
+  --tek-orange: #FF7714;
+  --tek-white: #FFFFFF;
+  --tek-transparent: rgba(0, 0, 0, 0);
+  --tek-border: #262626;
+}
+
+html, body {
+  background-color: var(--tek-transparent);
+}
+
+.tektonic-scroller-section {
+  background-color: var(--tek-transparent);
+  padding: 60px 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* --- THE ENGINE --- */
+.scroller-container {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  cursor: grab;
+
+  /* Lets the browser own vertical pan so JS touchmove never needs
+     preventDefault() — vertical page scroll is always preserved. */
+  touch-action: pan-y;
+
+  /* Stops horizontal overscroll from firing back/forward navigation
+     gestures on Chrome for Android. */
+  overscroll-behavior-x: contain;
+
+  -webkit-user-select: none;
+  user-select: none;
+
+  /* Hide scrollbar across all browsers */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroller-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scroller-container:active {
+  cursor: grabbing;
+}
+
+/* No CSS animation — scroll position is driven entirely by JS RAF
+   so that auto-scroll and drag share a single source of truth. */
+.scroller-track {
+  display: inline-flex;
+  width: max-content;
+}
+
+/* --- CARD DESIGN --- */
+.review-card {
+  width: 420px;
+  background-color: var(--tek-card);
+  border: 1px solid var(--tek-border);
+  border-radius: 6px;
+  padding: 35px;
+  margin: 0 15px;
+  white-space: normal;
+  transition: border-color 0.4s ease;
+  flex-shrink: 0;
+}
+
+.review-card:hover {
+  border-color: var(--tek-orange);
+}
+
+.stars  { color: var(--tek-orange); margin-bottom: 15px; font-size: 0.85rem; }
+.review-text { color: var(--tek-white); font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; }
+.name   { color: var(--tek-white); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; display: block; }
+.title  { color: #555; font-size: 0.8rem; display: block; }
+</style>
+
+<script>
+const container = document.getElementById('scrollContainer');
+const track     = document.getElementById('scrollerTrack');
+const hint      = document.getElementById('scrollHint');
+
+// ── 1. Clone the original cards once so the track is 2× wide.
+//    The loop resets scrollLeft by exactly one set-width, making
+//    the jump invisible because positions 0 and halfWidth look identical.
+Array.from(track.children).forEach(card => {
+  const clone = card.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  track.appendChild(clone);
+});
+
+// ── 2. Measure the half-width (= one full set of cards) after layout.
+//    ~40 px/s matches the feel of the original 45 s CSS animation.
+const SPEED = 0.67; // px per RAF frame at 60 fps
+let halfWidth  = 0;
+let isPaused   = false;
+let isDragging = false;
+
+function tick() {
+  if (!isPaused) {
+    container.scrollLeft += SPEED;
+    // Seamless wrap: jump back by exactly one set so the seam is invisible.
+    if (halfWidth > 0 && container.scrollLeft >= halfWidth) {
+      container.scrollLeft -= halfWidth;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+// Wait one frame so the browser has laid out the cloned nodes before measuring.
+requestAnimationFrame(() => {
+  halfWidth = track.scrollWidth / 2;
+  requestAnimationFrame(tick);
+});
+
+// ── 3. Hover pause (desktop only — mobile has no hover state).
+container.addEventListener('mouseenter', () => { isPaused = true; });
+container.addEventListener('mouseleave', () => {
+  // Don't resume if the user is still holding the mouse button down
+  // outside the container boundary.
+  if (!isDragging) isPaused = false;
+});
+
+// ── 4. Mouse drag.
+//    mousemove / mouseup are on window so dragging outside the
+//    container boundary doesn't drop the drag state.
+let startX, dragStartScrollLeft;
+
+container.addEventListener('mousedown', (e) => {
+  isDragging          = true;
+  isPaused            = true;
+  startX              = e.pageX - container.offsetLeft;
+  dragStartScrollLeft = container.scrollLeft;
+  if (hint) hint.style.opacity = '0';
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  e.preventDefault();
+  const walk = (e.pageX - container.offsetLeft - startX) * 2;
+  container.scrollLeft = dragStartScrollLeft - walk;
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  // Resume auto-scroll only when the cursor has left the card area.
+  if (!container.matches(':hover')) isPaused = false;
+});
+
+// ── 5. Touch drag (mobile Safari & Chrome Android).
+//    { passive: true } is safe here because touch-action: pan-y
+//    already hands vertical scroll to the browser — no preventDefault needed.
+let touchStartX, touchStartScrollLeft;
+
+container.addEventListener('touchstart', (e) => {
+  isPaused            = true;
+  touchStartX         = e.touches[0].pageX - container.offsetLeft;
+  touchStartScrollLeft = container.scrollLeft;
+  if (hint) hint.style.opacity = '0';
+}, { passive: true });
+
+container.addEventListener('touchmove', (e) => {
+  const walk = (e.touches[0].pageX - container.offsetLeft - touchStartX) * 2;
+  container.scrollLeft = touchStartScrollLeft - walk;
+}, { passive: true });
+
+container.addEventListener('touchend', () => {
+  isPaused = false;
+});
+</script>

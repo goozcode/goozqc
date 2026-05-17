@@ -1,0 +1,191 @@
+{
+  "$ref": "#/definitions/RunStatus",
+  "definitions": {
+    "RunStatus": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "runId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "eventId": {
+          "$ref": "#/definitions/RunStatus/properties/runId"
+        },
+        "specPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "specVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resultClass": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "assertion_fail",
+            "hard_fail"
+          ]
+        },
+        "assertionFailures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "footer",
+                  "travel",
+                  "bac",
+                  "dates",
+                  "conditional",
+                  "financial",
+                  "data_tags",
+                  "string_consistency",
+                  "watermark"
+                ]
+              },
+              "page": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expected": {
+                "type": "string"
+              },
+              "actual": {
+                "type": "string"
+              },
+              "screenshotPath": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "category",
+              "page",
+              "expected",
+              "actual",
+              "details"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "hardFailure": {
+          "type": "object",
+          "properties": {
+            "errorClass": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            },
+            "stack": {
+              "type": "string"
+            },
+            "screenshotPath": {
+              "type": "string"
+            },
+            "failingSelector": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "errorClass",
+            "message",
+            "stack"
+          ],
+          "additionalProperties": false
+        },
+        "telemetry": {
+          "type": "object",
+          "properties": {
+            "cliCalls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retries": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pagesAudited": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "syntheticProfileId": {
+              "type": "integer",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "cliCalls",
+            "retries",
+            "pagesAudited",
+            "syntheticProfileId"
+          ],
+          "additionalProperties": false
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "testUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "watermark": {
+              "type": "string"
+            },
+            "nodeVersion": {
+              "type": "string"
+            },
+            "playwrightVersion": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "testUrl",
+            "watermark",
+            "nodeVersion",
+            "playwrightVersion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "runId",
+        "timestamp",
+        "eventId",
+        "specPath",
+        "specVersion",
+        "durationMs",
+        "resultClass",
+        "assertionFailures",
+        "telemetry",
+        "environment"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

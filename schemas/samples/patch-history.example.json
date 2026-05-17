@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "patchId": "2c4e6a8b-1d3f-4e5a-9b7c-8e0f1a2b3c4d",
+  "timestamp": "2026-05-10T22:14:00-05:00",
+  "specPath": "tests/aes-registration.spec.ts",
+  "versionBefore": "1.1.0",
+  "versionAfter": "1.2.0",
+  "triggerRunId": "7a3c1d8e-4f6b-4a2c-9e8d-1b3c5d7e9f01",
+  "triggerFailure": {
+    "errorClass": "TimeoutError",
+    "message": "page.locator('.Dialog__placeholder___YB4y4').waitFor timed out after 30000ms",
+    "failingSelector": ".Dialog__placeholder___YB4y4"
+  },
+  "diffSummary": "Replaced hashed CSS-module dialog selector with a stable attribute selector ([role=\"dialog\"][data-component=\"DialogPlaceholder\"]) and added a fallback evaluate() call to hide overlays by display:none if waitFor still times out.",
+  "fullDiffPath": "audit_reports/patches/2026-05-10-dismissOverlay.patch",
+  "aiReasoning": "The Dialog__placeholder___YB4y4 class hash changed between Cvent releases. The CSS-module pattern means the suffix is unstable across deploys. Switched to a role+data-component selector that survives hashing, and kept the legacy class as a secondary selector for older event configurations. Bumped minor since the dismissOverlay helper's behavior is unchanged from the caller's perspective.",
+  "claudeModel": "claude-opus-4-7"
+}

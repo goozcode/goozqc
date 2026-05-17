@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "894393dc-c585-4758-9100-d8a7f755e84a",
+  "timestamp": "2026-05-17T06:01:30.825Z",
+  "eventId": "f02f2e53-e79b-4ec5-bb5e-96788c636ef1",
+  "specPath": "tests/aes-registration.spec.ts",
+  "specVersion": "1.0.0",
+  "durationMs": 13277,
+  "resultClass": "hard_fail",
+  "assertionFailures": [],
+  "hardFailure": {
+    "errorClass": "Error",
+    "message": "Error: Cannot parse event date range from Welcome page.\nFirst 500 chars:\n",
+    "stack": "Error: Cannot parse event date range from Welcome page.\nFirst 500 chars:\n\n    at parseEventDates (/Users/alexanderguzman/Documents/master_data/tests/aes-registration.spec.ts:91:9)\n    at /Users/alexanderguzman/Documents/master_data/tests/aes-registration.spec.ts:221:48"
+  },
+  "telemetry": {
+    "cliCalls": 0,
+    "retries": 0,
+    "pagesAudited": 7,
+    "syntheticProfileId": 1
+  },
+  "environment": {
+    "testUrl": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/summary?i=mu8EXEjU_0eFFIFsYyVRoA&locale=en-US",
+    "watermark": "+AIAUDIT",
+    "nodeVersion": "v24.14.1",
+    "playwrightVersion": "1.59.1"
+  }
+}

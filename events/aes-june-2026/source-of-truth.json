@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "eventId": "f02f2e53-e79b-4ec5-bb5e-96788c636ef1",
+  "eventName": "AES Annual Conference — June 2026",
+  "slug": "aes-june-2026",
+  "dates": {
+    "start": "2026-06-22",
+    "end": "2026-06-24",
+    "timeZone": "America/Chicago"
+  },
+  "location": {
+    "venue": "Hyatt Regency Chicago",
+    "address": "151 E Wacker Dr",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "USA"
+  },
+  "urls": {
+    "welcome": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/summary?i=mu8EXEjU_0eFFIFsYyVRoA&locale=en-US",
+    "register": "https://web.cvent.com/event/f02f2e53-e79b-4ec5-bb5e-96788c636ef1/regProcessStep1:0943c28e-34cb-4127-89f7-ac5c4c263e83?i=mu8EXEjU_0eFFIFsYyVRoA&locale=en-US",
+    "vanity": "https://cvent.me/0oD8b1"
+  },
+  "invitationToken": "mu8EXEjU_0eFFIFsYyVRoA",
+  "clientAffiliation": "AES",
+  "bac": {
+    "applicable": true,
+    "pattern": "^BAC\\d{8}[A-Z]$"
+  },
+  "contact": {
+    "mailboxName": "AES Events",
+    "mailtoLink": "mailto:JuneAESEvent@bofa.com",
+    "hoursOfOperation": "Mon–Fri, 8:00 AM – 6:00 PM",
+    "timeZone": "America/Chicago"
+  },
+  "travelPolicy": {
+    "hotel": {
+      "applicable": true,
+      "extensionDaysBefore": 3,
+      "extensionDaysAfter": 3
+    },
+    "air": {
+      "applicable": true,
+      "extensionDaysBefore": 3,
+      "extensionDaysAfter": 3
+    },
+    "ground": {
+      "applicable": true
+    }
+  },
+  "registrationTypes": [
+    {
+      "name": "Attendee",
+      "description": "Standard attendee registration with full agenda access."
+    }
+  ],
+  "requiredVerbiage": [
+    "Hotel",
+    "Air Travel",
+    "Ground Transportation",
+    "Decline Air"
+  ],
+  "keyVerbiage": {
+    "welcome": [
+      "June 22"
+    ],
+    "confirmation": [
+      "Your registration is confirmed"
+    ]
+  },
+  "createdAt": "2026-04-15T10:00:00-05:00",
+  "updatedAt": "2026-05-17T15:57:30.167Z"
+}

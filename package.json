@@ -1,0 +1,32 @@
+{
+  "name": "master_data",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm install --prefix app/client --cache /tmp/npm-cache-2 && npm run build --prefix app/client",
+    "start": "node --import ./node_modules/tsx/dist/esm/index.mjs app/server/index.ts",
+    "dev:server": "node --import ./node_modules/tsx/dist/esm/index.mjs app/server/index.ts",
+    "dev:client": "npm run dev --prefix app/client"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "tsx": "^4.22.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.96.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "openai": "^6.38.0",
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.25.2"
+  }
+}

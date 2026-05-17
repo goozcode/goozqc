@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "key": "error:cant-edit-all-three-id-fields",
+      "matchType": "errorPattern",
+      "answer": "restore-original-email",
+      "firstSeen": "2026-04-19T00:06:00Z",
+      "lastUsed": "2026-04-19T00:06:00Z",
+      "notes": "Cvent blocks changing all 3 ID fields (first name, last name, email) at once. Fix: keep original invitation email, change only first/last name with dummy data."
+    },
+    {
+      "key": "widget:hotel-request-radio",
+      "matchType": "widgetType",
+      "answer": "I will book my own accommodation",
+      "firstSeen": "2026-04-19T00:06:00Z",
+      "lastUsed": "2026-04-19T00:06:00Z",
+      "notes": "Hotel booking page radio group. Select 'I will book my own accommodation' to avoid payment flow. Must click the label element, not the hidden radio input."
+    },
+    {
+      "key": "widget:overlapping-sessions",
+      "matchType": "widgetType",
+      "answer": "select-first-available",
+      "firstSeen": "2026-04-19T00:06:00Z",
+      "lastUsed": "2026-04-19T00:06:00Z",
+      "notes": "Overlapping sessions show 'Switch' instead of 'Select' after one is chosen. Only one per time slot can be selected. Keep the first selected."
+    }
+  ]
+}

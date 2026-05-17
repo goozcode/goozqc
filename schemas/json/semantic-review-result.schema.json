@@ -1,0 +1,169 @@
+{
+  "$ref": "#/definitions/SemanticReviewResult",
+  "definitions": {
+    "SemanticReviewResult": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "reviewId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "eventId": {
+          "$ref": "#/definitions/SemanticReviewResult/properties/reviewId"
+        },
+        "triggerRunId": {
+          "$ref": "#/definitions/SemanticReviewResult/properties/reviewId"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "claudeModel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "critical",
+                  "warning",
+                  "info"
+                ]
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "verbiage",
+                  "tone",
+                  "ambiguity",
+                  "contradiction",
+                  "branding",
+                  "layout",
+                  "other"
+                ]
+              },
+              "page": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "suggestedFix": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "priorArtCitations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "correctionId": {
+                      "$ref": "#/definitions/SemanticReviewResult/properties/reviewId"
+                    },
+                    "similarityScore": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "summary": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "correctionId",
+                    "similarityScore",
+                    "summary"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "severity",
+              "category",
+              "page",
+              "description",
+              "suggestedFix",
+              "confidence",
+              "priorArtCitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "patternsFlagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "minLength": 1
+              },
+              "matchingFindingIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "matchingCorrectionIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/SemanticReviewResult/properties/reviewId"
+                }
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "pattern",
+              "matchingFindingIds",
+              "matchingCorrectionIds",
+              "strength"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "reviewId",
+        "timestamp",
+        "eventId",
+        "durationMs",
+        "claudeModel",
+        "findings",
+        "patternsFlagged"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

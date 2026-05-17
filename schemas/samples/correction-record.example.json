@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "correctionId": "e5d4c3b2-a1f0-4e9d-8c7b-6a5f4e3d2c1b",
+  "source": {
+    "file": "[CLIENT]_corrections_Q4_2025.xlsx",
+    "sheet": "Welcome Page Reviews",
+    "row": 42,
+    "ingestionRunId": "f0e1d2c3-b4a5-4968-8978-1a2b3c4d5e6f"
+  },
+  "eventMetadata": {
+    "eventDate": "2025-09-18",
+    "clientAffiliation": "AES",
+    "pageType": "welcome"
+  },
+  "page": "welcome",
+  "section": "Hero header",
+  "category": "verbiage",
+  "severity": "warning",
+  "originalText": "[NAME_1] will be joining us as our keynote — TBD timing.",
+  "correctedText": "[NAME_1] will be joining us as our keynote on day two of the event.",
+  "rationale": "Vague TBD placeholders on launch-facing pages erode credibility. Replace with a date-bound commitment or remove the reference until details are confirmed.",
+  "tags": ["welcome-copy", "tbd-placeholder", "client-voice"],
+  "piiScrubbed": true
+}

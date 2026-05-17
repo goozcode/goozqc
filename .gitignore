@@ -1,0 +1,31 @@
+
+# Dependencies
+node_modules/
+app/client/node_modules/
+
+# Build output
+dist/
+
+# Playwright artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+.playwright-mcp/
+.playwright-cli/
+
+# Correction History — raw Excel files and generated pipeline stages
+correction-history/raw/
+correction-history/stage1-extracted/
+correction-history/stage2-normalized/
+
+# Environment secrets
+.env
+.env.*
+
+# npm logs
+npm-debug.log*
+
+# macOS
+.DS_Store
